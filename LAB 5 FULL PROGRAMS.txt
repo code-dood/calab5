@@ -1,0 +1,575 @@
+IOT PROGRAMS
+---------------------------------
+PROGRAM 1 (LED ON/OFF)
+
+from machine import Pin
+led = Pin(15, Pin.OUT)
+#function to turn the led on
+def led_on():
+    led.on()
+    print("LED is ON")
+#function to turn the led off
+def led_off():
+    led.off()
+    print("LED is OFF")
+print("Type 'led_on()' to turn on the LED and 'led_off()' to turn off the LED.")
+
+PROGRAM 2 (BLINKING LED)
+
+from machine import Pin
+import time
+led=Pin(15,Pin.OUT)
+while True:
+    print("LED is ON") #turns on
+    led.on() #calling on()
+    time.sleep(1) #waits 1s
+    print("LED is OFF") #turns off
+    led.off() #calling off()
+    time.sleep(1) #waits 1s
+
+PROGRAM 3 (CONTROLLING LED WITH SWITCH)
+
+from machine import Pin
+import time
+led = Pin(15, Pin.OUT)                
+switch = Pin(14, Pin.IN, Pin.PULL_UP)   
+while True:
+    if switch.value() == 0:             
+        led.value(1)                   
+        print("LED is ON")
+    else:
+        led.value(0)                  
+        print("LED is OFF")
+    time.sleep(1) 
+
+PROGRAM 4 (LDR READING)
+
+from machine import Pin 
+from utime import sleep
+
+ldr = Pin(28, 0, 65537) 
+
+while True: 
+    value = ldr.value()
+    print('value is ={}'.format(value))
+    sleep(3)
+
+
+ERP PROGRAMS
+----------------------------------------------
+PROGRAM 1 ( INVENTORY PROGRAMS)
+
+inventory = {}
+def add_item():
+    item = input("Enter item name: ").strip().lower()
+    qty = int(input("Enter quantity: "))
+    inventory[item] = inventory.get(item, 0) + qty
+    print(f"{qty} {item}(s) added.")
+def update_item():
+    item = input("Enter item name to update: ").strip().lower()
+    if item in inventory:
+        inventory[item] = int(input("Enter new quantity: "))
+        print(f"{item} quantity updated.")
+    else:
+        print("Item not found!")
+def remove_item():
+    item = input("Enter item name to remove: ").strip().lower()
+    if inventory.pop(item, None) is not None:
+        print(f"{item} removed.")
+    else:
+        print("Item not found!")
+def view_inventory():
+    if not inventory:
+        print("Inventory is empty.")
+    else:
+        print("Inventory List:")
+        for item, qty in inventory.items():
+            print(f"{item}: {qty}")
+def main():
+    while True:
+        print("\n--- Inventory Management ---")
+        print("1. Add Item\n2. Update Item Quantity\n3. Remove Item\n4. View Inventory\n5. Exit")
+        choice = input("Choose an option: ")
+        if choice == '1':
+            add_item()
+        elif choice == '2':
+            update_item()
+        elif choice == '3':
+            remove_item()
+        elif choice == '4':
+            view_inventory()
+        elif choice == '5':
+            print("Exiting program.")
+            break
+        else:
+            print("Invalid choice, try again.")
+if __name__ == "__main__":
+    main()
+
+PROGRAM 2 ( STOCK MANAGEMENT SYSTEM)
+
+class StockMaintenanceSystem:
+    def __init__(self):
+        # Dictionary to store stock data
+        # Format: { item_code: {"name": str, "quantity": int, "price": float} }
+        self.stock = {}
+
+    def add_item(self):
+        code = input("Enter item code: ").strip()
+        if code in self.stock:
+            print("Item already exists! Try updating instead.")
+            return
+        name = input("Enter item name: ").strip()
+        quantity = int(input("Enter quantity: "))
+        price = float(input("Enter price per unit: "))
+
+        self.stock[code] = {"name": name, "quantity": quantity, "price": price}
+        print(f"Item '{name}' added successfully!")
+
+    def update_item(self):
+        code = input("Enter item code to update: ").strip()
+        if code not in self.stock:
+            print("Item not found!")
+            return
+        print(f"Current details: {self.stock[code]}")
+        quantity = int(input("Enter new quantity: "))
+        price = float(input("Enter new price: "))
+        self.stock[code]["quantity"] = quantity
+        self.stock[code]["price"] = price
+        print("Item updated successfully!")
+
+    def remove_item(self):
+        code = input("Enter item code to remove: ").strip()
+        if code in self.stock:
+            removed = self.stock.pop(code)
+            print(f"Item '{removed['name']}' removed successfully!")
+        else:
+            print("Item not found!")
+
+    def search_item(self):
+        code = input("Enter item code to search: ").strip()
+        if code in self.stock:
+            item = self.stock[code]
+            print(f"Found: {code} ? {item}")
+        else:
+            print("Item not found!")
+
+    def display_stock(self):
+        if not self.stock:
+            print("Stock is empty!")
+            return
+        print("\n---- Current Stock ----")
+        print(f"{'Code':<10}{'Name':<20}{'Quantity':<10}{'Price':<10}")
+        print("-" * 50)
+        for code, item in self.stock.items():
+            print(f"{code:<10}{item['name']:<20}{item['quantity']:<10}{item['price']:<10.2f}")
+        print("-" * 50)
+
+    def run(self):
+        while True:
+            print("\n==== Stock Maintenance System ====")
+            print("1. Add Item")
+            print("2. Update Item")
+            print("3. Remove Item")
+            print("4. Search Item")
+            print("5. Display Stock")
+            print("6. Exit")
+
+            choice = input("Enter choice (1-6): ").strip()
+
+            if choice == "1":
+                self.add_item()
+            elif choice == "2":
+                self.update_item()
+            elif choice == "3":
+                self.remove_item()
+            elif choice == "4":
+                self.search_item()
+            elif choice == "5":
+                self.display_stock()
+            elif choice == "6":
+                print("Exiting system... Goodbye!")
+                break
+            else:
+                print("Invalid choice! Try again.")
+
+
+# Run the system
+if __name__ == "__main__":
+    system = StockMaintenanceSystem()
+    system.run()
+
+MOBILE COMPUTING PROGRAMS 
+------------------------------------------------
+
+PROGRAM 1 (WML CALENDAR)
+
+<?xml version="1.0"?>
+<wml>
+
+<card id="jan" title="Jan 2025"><p>
+Jan 2025<br/>
+Mo Tu We Th Fr Sa Su<br/>
+       1  2  3  4  5<br/>
+ 6  7  8  9 10 11 12<br/>
+13 14 15 16 17 18 19<br/>
+20 21 22 23 24 25 26<br/>
+27 28 29 30 31<br/>
+<anchor>Next<go href="#feb"/></anchor>
+</p></card>
+
+<card id="feb" title="Feb 2025"><p>
+Feb 2025<br/>
+Mo Tu We Th Fr Sa Su<br/>
+                1  2<br/>
+ 3  4  5  6  7  8  9<br/>
+10 11 12 13 14 15 16<br/>
+17 18 19 20 21 22 23<br/>
+24 25 26 27 28<br/>
+<anchor>Prev<go href="#jan"/></anchor>
+<anchor>Next<go href="#mar"/></anchor>
+</p></card>
+
+<card id="mar" title="Mar 2025"><p>
+Mar 2025<br/>
+Mo Tu We Th Fr Sa Su<br/>
+                1  2<br/>
+ 3  4  5  6  7  8  9<br/>
+10 11 12 13 14 15 16<br/>
+17 18 19 20 21 22 23<br/>
+24 25 26 27 28 29 30<br/>
+31<br/>
+<anchor>Prev<go href="#feb"/></anchor>
+<anchor>Next<go href="#apr"/></anchor>
+</p></card>
+
+<card id="apr" title="Apr 2025"><p>
+Apr 2025<br/>
+Mo Tu We Th Fr Sa Su<br/>
+    1  2  3  4  5<br/>
+ 6  7  8  9 10 11 12<br/>
+13 14 15 16 17 18 19<br/>
+20 21 22 23 24 25 26<br/>
+27 28 29 30<br/>
+<anchor>Prev<go href="#mar"/></anchor>
+<anchor>Next<go href="#may"/></anchor>
+</p></card>
+
+<card id="may" title="May 2025"><p>
+May 2025<br/>
+Mo Tu We Th Fr Sa Su<br/>
+          1  2  3  4<br/>
+ 5  6  7  8  9 10 11<br/>
+12 13 14 15 16 17 18<br/>
+19 20 21 22 23 24 25<br/>
+26 27 28 29 30 31<br/>
+<anchor>Prev<go href="#apr"/></anchor>
+<anchor>Next<go href="#jun"/></anchor>
+</p></card>
+
+<card id="jun" title="Jun 2025"><p>
+Jun 2025<br/>
+Mo Tu We Th Fr Sa Su<br/>
+                   1<br/>
+ 2  3  4  5  6  7  8<br/>
+ 9 10 11 12 13 14 15<br/>
+16 17 18 19 20 21 22<br/>
+23 24 25 26 27 28 29<br/>
+30<br/>
+<anchor>Prev<go href="#may"/></anchor>
+<anchor>Next<go href="#jul"/></anchor>
+</p></card>
+
+<card id="jul" title="Jul 2025"><p>
+Jul 2025<br/>
+Mo Tu We Th Fr Sa Su<br/>
+    1  2  3  4  5<br/>
+ 6  7  8  9 10 11 12<br/>
+13 14 15 16 17 18 19<br/>
+20 21 22 23 24 25 26<br/>
+27 28 29 30 31<br/>
+<anchor>Prev<go href="#jun"/></anchor>
+<anchor>Next<go href="#aug"/></anchor>
+</p></card>
+
+<card id="aug" title="Aug 2025"><p>
+Aug 2025<br/>
+Mo Tu We Th Fr Sa Su<br/>
+                1  2  3<br/>
+ 4  5  6  7  8  9 10<br/>
+11 12 13 14 15 16 17<br/>
+18 19 20 21 22 23 24<br/>
+25 26 27 28 29 30 31<br/>
+<anchor>Prev<go href="#jul"/></anchor>
+<anchor>Next<go href="#sep"/></anchor>
+</p></card>
+
+<card id="sep" title="Sep 2025"><p>
+Sep 2025<br/>
+Mo Tu We Th Fr Sa Su<br/>
+ 1  2  3  4  5  6  7<br/>
+ 8  9 10 11 12 13 14<br/>
+15 16 17 18 19 20 21<br/>
+22 23 24 25 26 27 28<br/>
+29 30<br/>
+<anchor>Prev<go href="#aug"/></anchor>
+<anchor>Next<go href="#oct"/></anchor>
+</p></card>
+
+<card id="oct" title="Oct 2025"><p>
+Oct 2025<br/>
+Mo Tu We Th Fr Sa Su<br/>
+       1  2  3  4  5<br/>
+ 6  7  8  9 10 11 12<br/>
+13 14 15 16 17 18 19<br/>
+20 21 22 23 24 25 26<br/>
+27 28 29 30 31<br/>
+<anchor>Prev<go href="#sep"/></anchor>
+<anchor>Next<go href="#nov"/></anchor>
+</p></card>
+
+<card id="nov" title="Nov 2025"><p>
+Nov 2025<br/>
+Mo Tu We Th Fr Sa Su<br/>
+                1  2<br/>
+ 3  4  5  6  7  8  9<br/>
+10 11 12 13 14 15 16<br/>
+17 18 19 20 21 22 23<br/>
+24 25 26 27 28 29 30<br/>
+<anchor>Prev<go href="#oct"/></anchor>
+<anchor>Next<go href="#dec"/></anchor>
+</p></card>
+
+<card id="dec" title="Dec 2025"><p>
+Dec 2025<br/>
+Mo Tu We Th Fr Sa Su<br/>
+ 1  2  3  4  5  6  7<br/>
+ 8  9 10 11 12 13 14<br/>
+15 16 17 18 19 20 21<br/>
+22 23 24 25 26 27 28<br/>
+29 30 31<br/>
+<anchor>Prev<go href="#nov"/></anchor>
+</p></card>
+
+</wml>
+
+PROGRAM 2 (WML TIMER)
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wml PUBLIC "-//WAPFORUM//DTD WML 1.1//EN"
+    "http://www.wapforum.org/DTD/wml11.dtd">
+
+<wml>
+
+  <!-- Start Card -->
+  <card id="start" title="Start Timer">
+    <p align="center">
+      <big><b>Welcome to the Timer</b></big><br/><br/>
+      <i>Do you want to start the timer?</i><br/><br/>
+      <anchor>
+        <b>Yes</b>
+        <go href="#10"/>
+      </anchor>
+    </p>
+  </card>
+
+  <!-- Countdown Cards -->
+  <card id="10" title="Countdown 10">
+    <onevent type="ontimer">
+      <go href="#9"/>
+    </onevent>
+    <timer value="10"/>
+    <p align="center"><big><b>Countdown: 10</b></big></p>
+  </card>
+
+  <card id="9" title="Countdown 9">
+    <onevent type="ontimer">
+      <go href="#8"/>
+    </onevent>
+    <timer value="10"/>
+    <p align="center"><big><b>Countdown: 9</b></big></p>
+  </card>
+
+  <card id="8" title="Countdown 8">
+    <onevent type="ontimer">
+      <go href="#7"/>
+    </onevent>
+    <timer value="10"/>
+    <p align="center"><big><b>Countdown: 8</b></big></p>
+  </card>
+
+  <card id="7" title="Countdown 7">
+    <onevent type="ontimer">
+      <go href="#6"/>
+    </onevent>
+    <timer value="10"/>
+    <p align="center"><big><b>Countdown: 7</b></big></p>
+  </card>
+
+  <card id="6" title="Countdown 6">
+    <onevent type="ontimer">
+      <go href="#5"/>
+    </onevent>
+    <timer value="10"/>
+    <p align="center"><big><b>Countdown: 6</b></big></p>
+  </card>
+
+  <card id="5" title="Countdown 5">
+    <onevent type="ontimer">
+      <go href="#4"/>
+    </onevent>
+    <timer value="10"/>
+    <p align="center"><big><b>Countdown: 5</b></big></p>
+  </card>
+
+  <card id="4" title="Countdown 4">
+    <onevent type="ontimer">
+      <go href="#3"/>
+    </onevent>
+    <timer value="10"/>
+    <p align="center"><big><b>Countdown: 4</b></big></p>
+  </card>
+
+  <card id="3" title="Countdown 3">
+    <onevent type="ontimer">
+      <go href="#2"/>
+    </onevent>
+    <timer value="10"/>
+    <p align="center"><big><b>Countdown: 3</b></big></p>
+  </card>
+
+  <card id="2" title="Countdown 2">
+    <onevent type="ontimer">
+      <go href="#1"/>
+    </onevent>
+    <timer value="10"/>
+    <p align="center"><big><b>Countdown: 2</b></big></p>
+  </card>
+
+  <card id="1" title="Countdown 1">
+    <onevent type="ontimer">
+      <go href="#greet"/>
+    </onevent>
+    <timer value="10"/>
+    <p align="center"><big><b>Countdown: 1</b></big></p>
+  </card>
+
+  <!-- Greeting Card -->
+  <card id="greet" title="Independence Day">
+    <p align="center">
+      <big><b>HAPPY INDEPENDENCE DAY</b></big><br/><br/>
+      <b>???? 15 - 08 - 2024 ????</b>
+    </p>
+  </card>
+
+</wml>
+
+
+DEEP LEARNING PROGRAMS
+-------------------------------------
+
+PROGRAM 1 ( COMPUTATIONAL GRAPH USING TENSORFLOW)
+
+# tf_matrix_operations.py
+import tensorflow as tf
+
+# Use TF1-style session/graph execution in TF2
+tf.compat.v1.disable_eager_execution()
+
+# Define two constant matrices
+A = tf.constant([[1., 2.],
+                 [3., 4.]], name="A")
+B = tf.constant([[5., 6.],
+                 [7., 8.]], name="B")
+
+# Matrix operations
+add_op = tf.add(A, B, name="A_plus_B")                # A + B
+sub_op = tf.subtract(A, B, name="A_minus_B")          # A - B
+matmul_op = tf.matmul(A, B, name="A_matmul_B")        # A × B (matrix multiplication)
+elem_mul_op = tf.multiply(A, B, name="A_elemwise_B")  # Element-wise multiplication
+expr_op = tf.matmul(add_op, sub_op, name="expr")      # (A+B) × (A-B)
+
+# Run the session
+with tf.compat.v1.Session() as sess:
+    add_val, sub_val, matmul_val, elem_val, expr_val = sess.run(
+        [add_op, sub_op, matmul_op, elem_mul_op, expr_op]
+    )
+
+    print("Matrix A:\n", sess.run(A))
+    print("\nMatrix B:\n", sess.run(B))
+    print("\nA + B:\n", add_val)
+    print("\nA - B:\n", sub_val)
+    print("\nA × B (matrix multiplication):\n", matmul_val)
+    print("\nA ? B (element-wise multiplication):\n", elem_val)
+    print("\nExpression (A+B) × (A-B):\n", expr_val)
+
+PROGRAM 2 ( TENSORFLOW VARIABLE)
+
+import tensorflow as tf
+# Define variables
+a = tf.Variable(5.0, name="a")
+b = tf.Variable(3.0, name="b")
+
+# Define a computation as a TensorFlow function
+@tf.function
+def compute():
+    return a * b + 2
+
+# First computation
+result = compute()
+print("Result of a * b + 2:", result.numpy())
+
+# Update variable 'a'
+a.assign(10.0)
+print("Updated a to 10.0")
+
+# Recompute with updated 'a'
+result = compute()
+print("New result of a * b + 2:", result.numpy())
+
+PROGRAM 3 (PLACE HOLDERS)
+
+# tf_placeholder_arithmetic.py
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()   # Needed if running in TF2
+
+# Define placeholders
+a = tf.placeholder(tf.float32, name="a")
+b = tf.placeholder(tf.float32, name="b")
+
+# Define arithmetic operations
+add_op = tf.add(a, b, name="addition")
+sub_op = tf.subtract(a, b, name="subtraction")
+mul_op = tf.multiply(a, b, name="multiplication")
+div_op = tf.divide(a, b, name="division")
+
+# Run session with example inputs
+with tf.Session() as sess:
+    feed_dict = {a: 20.0, b: 5.0}
+    add_res, sub_res, mul_res, div_res = sess.run(
+        [add_op, sub_op, mul_op, div_op], feed_dict=feed_dict
+    )
+
+    print("Addition:      ", add_res)
+    print("Subtraction:   ", sub_res)
+    print("Multiplication:", mul_res)
+    print("Division:      ", div_res)
+
+PROGRAM 4 (LINEAR REGRESSION MODEL)
+
+import numpy as np
+from sklearn.linear_model import LinearRegression
+# Training data
+x = np.array([[1],[2],[3],[4]])
+y = np.array([2,4,6,8])
+# Train the model
+model = LinearRegression().fit(x, y)
+# Print results
+print("Coefficient:", model.coef_)
+print("Intercept:", model.intercept_)
+print("Prediction for 5:", model.predict([[5]])[0])
+
+
+-------------------------------------------------------------------------------------------
+
+ 
